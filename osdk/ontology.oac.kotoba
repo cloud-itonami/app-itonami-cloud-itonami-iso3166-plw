@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-plw
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.palaumarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-plw")
+  (:iri-base "https://itonami.cloud/ns/palau-market-entry-compliance#")
+
+  (class :palau-market-entry-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:palau-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :palau-market-entry-compliance/entityId)
+    (:required [:palau-market-entry-compliance/entityId :palau-market-entry-compliance/legalName :palau-market-entry-compliance/iso3166Code :palau-market-entry-compliance/incorporationDate :palau-market-entry-compliance/isActive])
+    (:invariant "An OperatorEntity must have a valid iso3166Code and isActive must be true before any CompliancePhase can be initiated.")
+    (:meaning "governed-subject"))
+
+  (class :palau-market-entry-compliance/RegulatoryStatute
+    (:extends [:kotoba/Resource])
+    (:implements [:palau-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :palau-market-entry-compliance/statuteId)
+    (:required [:palau-market-entry-compliance/statuteId :palau-market-entry-compliance/statuteName :palau-market-entry-compliance/chapterReference :palau-market-entry-compliance/effectiveDate :palau-market-entry-compliance/amendmentCount])
+    (:invariant "CompliancePhase sequenceOrder values must be strictly increasing and contiguous; no phase may be skipped without a corresponding GovernanceR")
+    (:meaning "workflow-state"))
+
+  (class :palau-market-entry-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:palau-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :palau-market-entry-compliance/phaseId)
+    (:required [:palau-market-entry-compliance/phaseId :palau-market-entry-compliance/phaseName :palau-market-entry-compliance/sequenceOrder :palau-market-entry-compliance/isMandatory :palau-market-entry-compliance/estimatedDurationDays :palau-market-entry-compliance/entityId :palau-market-entry-compliance/statuteId])
+    (:invariant "GovernanceRecord decisionTimestamp must be monotonically non-decreasing within a single CompliancePhase; isFinal records are immutable once")
+    (:meaning "audit-ledger-entry"))
+
+  (class :palau-market-entry-compliance/GovernanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:palau-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :palau-market-entry-compliance/governanceId)
+    (:required [:palau-market-entry-compliance/governanceId :palau-market-entry-compliance/decisionType :palau-market-entry-compliance/decisionTimestamp :palau-market-entry-compliance/governorVersion :palau-market-entry-compliance/isFinal :palau-market-entry-compliance/phaseId :palau-market-entry-compliance/cultureFactId])
+    (:invariant "A RegulatoryStatute must have a valid chapterReference matching the PNCA format and effectiveDate must not be null.")
+    (:meaning "normative-source"))
+
+  (class :palau-market-entry-compliance/ProcurementRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:palau-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :palau-market-entry-compliance/registryEntryId)
+    (:required [:palau-market-entry-compliance/registryEntryId :palau-market-entry-compliance/vendorClassification :palau-market-entry-compliance/registrationDate :palau-market-entry-compliance/expiryDate :palau-market-entry-compliance/isRenewable :palau-market-entry-compliance/entityId])
+    (:invariant "expiryDate must be strictly after registrationDate; isRenewable must be true if expiryDate is within 365 days of registrationDate.")
+    (:meaning "vendor-credential"))
+
+  (class :palau-market-entry-compliance/CultureFactRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:palau-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :palau-market-entry-compliance/cultureFactId)
+    (:required [:palau-market-entry-compliance/cultureFactId :palau-market-entry-compliance/factCategory :palau-market-entry-compliance/sourceReference :palau-market-entry-compliance/confidenceScore :palau-market-entry-compliance/lastVerified])
+    (:invariant "confidenceScore must be in [0.0, 1.0]; lastVerified must be more recent than the fact's creation to be considered current.")
+    (:meaning "contextual-knowledge"))
+
+  (relation :palau-market-entry-compliance/operatorHasCompliancePhase
+    (:from :palau-market-entry-compliance/OperatorEntity)
+    (:to :palau-market-entry-compliance/CompliancePhase)
+    (:foreign-key :palau-market-entry-compliance/entityId))
+
+  (relation :palau-market-entry-compliance/compliancePhaseGovernedByRecord
+    (:from :palau-market-entry-compliance/CompliancePhase)
+    (:to :palau-market-entry-compliance/GovernanceRecord)
+    (:foreign-key :palau-market-entry-compliance/phaseId))
+
+  (relation :palau-market-entry-compliance/operatorHasRegistryEntry
+    (:from :palau-market-entry-compliance/OperatorEntity)
+    (:to :palau-market-entry-compliance/ProcurementRegistryEntry)
+    (:foreign-key :palau-market-entry-compliance/entityId))
+
+  (relation :palau-market-entry-compliance/regulatoryStatuteAppliesToPhase
+    (:from :palau-market-entry-compliance/RegulatoryStatute)
+    (:to :palau-market-entry-compliance/CompliancePhase)
+    (:foreign-key :palau-market-entry-compliance/statuteId))
+
+  (relation :palau-market-entry-compliance/cultureFactInformsGovernance
+    (:from :palau-market-entry-compliance/CultureFactRecord)
+    (:to :palau-market-entry-compliance/GovernanceRecord)
+    (:foreign-key :palau-market-entry-compliance/cultureFactId))
+
+  (action :palau-market-entry-compliance/register-operator-entity
+    (:target :palau-market-entry-compliance/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new operator entity record in the ontology when a business entity initiates market-entry compliance services for Palau."))
+
+  (action :palau-market-entry-compliance/advance-compliance-phase
+    (:target :palau-market-entry-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions an operator's compliance workflow to the next mandatory phase, validating prerequisites and generating a governance record."))
+
+  (action :palau-market-entry-compliance/file-procurement-registry
+    (:target :palau-market-entry-compliance/ProcurementRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a vendor registration to Palau's public-procurement registry on behalf of an operator entity."))
+
+  (action :palau-market-entry-compliance/record-governance-decision
+    (:target :palau-market-entry-compliance/GovernanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit-ledger entry capturing a compliance governor decision for a given phase."))
+
+  (action :palau-market-entry-compliance/verify-culture-fact
+    (:target :palau-market-entry-compliance/CultureFactRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the verification timestamp and confidence score of a cultural or regulatory fact after source re-validation."))
+
+)
