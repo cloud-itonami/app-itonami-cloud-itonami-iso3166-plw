@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompliancePhase } from './CompliancePhase.js';
+import type { Iso3166PlwConceptNode } from './Iso3166PlwConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryStatute {
+export namespace Iso3166PlwCrosswalkEdge {
   export type PropertyKeys =
-    | 'amendmentCount'
-    | 'chapterReference'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'statuteId'
-    | 'statuteName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicablePhases: CompliancePhase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166PlwConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmendmentCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amendmentCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChapterReference'
+     *   display name: 'ConceptNodeId'
      */
-    readonly chapterReference: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +58,9 @@ export namespace RegulatoryStatute {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace RegulatoryStatute {
     /**
      *   property status: active
      *
-     *   display name: 'StatuteId'
+     *   display name: 'MappingRelation'
      */
-    readonly statuteId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly statuteName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace RegulatoryStatute {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryStatute, RegulatoryStatute.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166PlwCrosswalkEdge, Iso3166PlwCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryStatute.Props = keyof RegulatoryStatute.Props,
-  > = $Osdk.Instance<RegulatoryStatute, OPTIONS, K>;
+    K extends keyof Iso3166PlwCrosswalkEdge.Props = keyof Iso3166PlwCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166PlwCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryStatute.Props = keyof RegulatoryStatute.Props,
+    K extends keyof Iso3166PlwCrosswalkEdge.Props = keyof Iso3166PlwCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryStatute extends $ObjectTypeDefinition {
+export interface Iso3166PlwCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryStatute';
-  primaryKeyApiName: 'statuteId';
+  apiName: 'Iso3166PlwCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryStatute.ObjectSet;
-    props: RegulatoryStatute.Props;
-    linksType: RegulatoryStatute.Links;
-    strictProps: RegulatoryStatute.StrictProps;
-    requiredProps: 'statuteId';
-    apiName: 'RegulatoryStatute';
-    description: 'A Palau statute or regulation (e.g., Foreign Investment Act PNCA Title 28 Ch 1) governing market-entry compliance.';
-    displayName: 'Regulatory Statute';
+    objectSet: Iso3166PlwCrosswalkEdge.ObjectSet;
+    props: Iso3166PlwCrosswalkEdge.Props;
+    linksType: Iso3166PlwCrosswalkEdge.Links;
+    strictProps: Iso3166PlwCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166PlwCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-PLW concepts to external registries.';
+    displayName: 'ISO3166-PLW Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +160,30 @@ export interface RegulatoryStatute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicablePhases: $ObjectMetadata.Link<CompliancePhase, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166PlwConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'statuteId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmendmentCount'
+       *   display name: 'CanonicalTargetId'
        */
-      amendmentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChapterReference'
+       *   display name: 'ConceptNodeId'
        */
-      chapterReference: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,9 +193,9 @@ export interface RegulatoryStatute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface RegulatoryStatute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StatuteId'
+       *   display name: 'MappingRelation'
        */
-      statuteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteName'
+       *   display name: 'OntologyVerificationState'
        */
-      statuteName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface RegulatoryStatute extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryStatute';
+    rid: 'ri.Iso3166PlwCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'statuteId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryStatute = {
+export const Iso3166PlwCrosswalkEdge = {
   type: 'object',
-  apiName: 'RegulatoryStatute',
+  apiName: 'Iso3166PlwCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'statuteId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryStatute',
+    rid: 'ri.Iso3166PlwCrosswalkEdge',
   },
-} satisfies RegulatoryStatute & { internalDoNotUseMetadata: { rid: string } } as RegulatoryStatute;
+} satisfies Iso3166PlwCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166PlwCrosswalkEdge;
