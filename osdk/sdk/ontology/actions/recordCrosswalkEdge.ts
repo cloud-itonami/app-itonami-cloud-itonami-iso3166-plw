@@ -8,29 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordGovernanceDecision {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    cultureFactId: {
-      displayName: 'CultureFactId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    decisionTimestamp: {
-      displayName: 'DecisionTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    decisionType: {
-      displayName: 'DecisionType';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,34 +47,40 @@ export namespace recordGovernanceDecision {
       nullable: false;
       type: 'string';
     };
-    governanceId: {
-      displayName: 'GovernanceId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    governorVersion: {
-      displayName: 'GovernorVersion';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isFinal: {
-      displayName: 'IsFinal';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    phaseId: {
-      displayName: 'PhaseId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +98,32 @@ export namespace recordGovernanceDecision {
   };
 
   /**
-   * Appends an immutable audit-ledger entry capturing a compliance governor decision for a given phase.
+   * Record a verified crosswalk edge from ISO3166-PLW.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cultureFactId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly decisionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly decisionType: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceId: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorVersion: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFinal?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace recordGovernanceDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends an immutable audit-ledger entry capturing a compliance governor decision for a given phase.
+     * Record a verified crosswalk edge from ISO3166-PLW.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordGovernanceDecision.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordGovernanceDecision.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Appends an immutable audit-ledger entry capturing a compliance governor decision for a given phase.
+ * Record a verified crosswalk edge from ISO3166-PLW.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [cultureFactId]
- * @param {ActionParam.PrimitiveType<"timestamp">} decisionTimestamp
- * @param {ActionParam.PrimitiveType<"string">} decisionType
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} governorVersion
- * @param {ActionParam.PrimitiveType<"boolean">} [isFinal]
- * @param {ActionParam.PrimitiveType<"string">} [phaseId]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordGovernanceDecision extends ActionDefinition<recordGovernanceDecision.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordGovernanceDecision';
-    description: 'Appends an immutable audit-ledger entry capturing a compliance governor decision for a given phase.';
-    displayName: 'Record Governance Decision';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-PLW.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      GovernanceRecord: {
+      Iso3166PlwCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordGovernanceDecision.ParamsDefinition;
-    rid: 'ri.action.record-governance-decision';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-governance-decision';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: recordGovernanceDecision.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'recordGovernanceDecision';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'record-governance-decision';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordGovernanceDecision: recordGovernanceDecision = {
-  apiName: 'recordGovernanceDecision',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'record-governance-decision',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
